@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.News" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_blue</item>
+        <item name="colorPrimaryVariant">@color/brand_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/badge_bg</item>
+        <item name="colorOnSecondary">@color/badge_text</item>
+        <item name="android:statusBarColor">@color/brand_blue</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

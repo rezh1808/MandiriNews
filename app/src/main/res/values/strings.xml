@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mandiri News</string>
+    <string name="app_logo">Logo Mandiri</string>
+    <string name="notifications">Notifikasi</string>
+    <string name="hero_image">Gambar berita utama</string>
+    <string name="article_thumbnail">Gambar artikel</string>
+    <string name="hero_title_placeholder">Memuat…</string>
+    <string name="section_latest">Berita Terkini</string>
+    <string name="section_all">Semua Berita</string>
+    <string name="unknown_author">Redaksi</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_search">Cari</string>
+    <string name="nav_saved">Simpan</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Search -->
+    <string name="search_hint">Cari berita…</string>
+    <string name="search_button">Cari</string>
+    <string name="search_prompt">Ketik kata kunci untuk mencari berita</string>
+    <string name="search_no_results">Tidak ada hasil untuk "%s"</string>
+    <string name="search_error">Gagal memuat hasil. Coba lagi.</string>
+
+    <!-- Saved -->
+    <string name="saved_empty">Belum ada artikel tersimpan.\nTap ikon bookmark untuk menyimpan.</string>
+
+    <!-- Profile -->
+    <string name="profile_name">Pengguna Mandiri</string>
+    <string name="profile_clear_saved">Hapus Semua Artikel Tersimpan</string>
+</resources>
