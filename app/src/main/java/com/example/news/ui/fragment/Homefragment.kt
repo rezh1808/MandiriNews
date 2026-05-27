@@ -39,7 +39,17 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupCategoryTags()
         setupRecyclerView()
+        setupScrollListener()
         observeViewModel()
+    }
+
+    private fun setupScrollListener() {
+        binding.root.setOnScrollChangeListener { v: androidx.core.widget.NestedScrollView, _, scrollY, _, _ ->
+            // Check if we reached the bottom
+            if (scrollY == v.getChildAt(0).measuredHeight - v.measuredHeight) {
+                viewModel.loadMore()
+            }
+        }
     }
 
     private fun setupCategoryTags() {
@@ -89,7 +99,11 @@ class HomeFragment : Fragment() {
 
     private fun observeViewModel() {
         viewModel.heroArticle.observe(viewLifecycleOwner) { hero ->
-            if (hero == null) return@observe
+            if (hero == null) {
+                binding.cardHero.visibility = View.GONE
+                return@observe
+            }
+            binding.cardHero.visibility = View.VISIBLE
             binding.tvHeroTitle.text  = hero.title
             binding.tvHeroSource.text = hero.source
             binding.tvHeroDate.text   = hero.publishedAt
@@ -113,6 +127,10 @@ class HomeFragment : Fragment() {
 
         viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
             binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
+        }
+
+        viewModel.isLoadMore.observe(viewLifecycleOwner) { isLoadMore ->
+            binding.progressBarLoadMore.visibility = if (isLoadMore) View.VISIBLE else View.GONE
         }
 
         viewModel.loadNews()

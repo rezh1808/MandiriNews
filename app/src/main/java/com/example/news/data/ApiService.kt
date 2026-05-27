@@ -9,6 +9,8 @@ interface ApiService {
     suspend fun getTopHeadlines(
         @Query("language") language: String = "en",
         @Query("category") category: String = "general",
+        @Query("page")     page: Int     = 1,
+        @Query("pageSize") pageSize: Int = 20
     ): NewsResponse
 
     @GET("v2/everything")
@@ -16,5 +18,7 @@ interface ApiService {
         @Query("q")        query: String,
         @Query("language") language: String = "en",
         @Query("sortBy")   sortBy: String   = "publishedAt",
+        @Query("page")     page: Int        = 1,
+        @Query("pageSize") pageSize: Int    = 20
     ): NewsResponse
 }

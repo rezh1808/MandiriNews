@@ -8,7 +8,7 @@ class NewsRepository {
     private val apiService = RetrofitClient.instance
 
 
-    suspend fun getNews(category: String = "Semua"): List<NewsArticle> {
+    suspend fun getNews(category: String = "Semua", page: Int = 1): List<NewsArticle> {
         val apiCategory = when (category) {
             "Ekonomi"   -> "business"
             "Teknologi" -> "technology"
@@ -16,7 +16,11 @@ class NewsRepository {
             "Dunia"     -> "general"
             else        -> "general"
         }
-        val response = apiService.getTopHeadlines(language = "en", category = apiCategory)
+        val response = apiService.getTopHeadlines(
+            language = "en",
+            category = apiCategory,
+            page = page
+        )
 
         // Add this log
         android.util.Log.d("NewsAPI", "Status: ${response.status}")

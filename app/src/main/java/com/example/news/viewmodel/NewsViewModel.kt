@@ -12,7 +12,7 @@ class NewsViewModel(
     private val repository: NewsRepository = NewsRepository()
 ) : ViewModel() {
 
-    private val _allArticles = MutableLiveData<List<NewsArticle>>()
+    private val _allArticles = mutableListOf<NewsArticle>()
 
     private val _heroArticle = MutableLiveData<NewsArticle?>()
     val heroArticle: LiveData<NewsArticle?> = _heroArticle
@@ -23,43 +23,59 @@ class NewsViewModel(
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
+    private val _isLoadMore = MutableLiveData<Boolean>()
+    val isLoadMore: LiveData<Boolean> = _isLoadMore
+
     private val _error = MutableLiveData<String?>()
     val error: LiveData<String?> = _error
 
-    fun loadNews(category: String = "Semua") {
+    private var currentPage = 1
+    private var isLastPage = false
+    private var currentCategory = "Semua"
+
+    fun loadNews(category: String = "Semua", reset: Boolean = true) {
+        if (reset) {
+            currentPage = 1
+            isLastPage = false
+            _allArticles.clear()
+            currentCategory = category
+        }
+
+        if (isLastPage) return
+
         viewModelScope.launch {
-            _isLoading.value = true
+            if (currentPage == 1) {
+                _isLoading.value = true
+            } else {
+                _isLoadMore.value = true
+            }
             _error.value = null
+
             try {
-                val articles = repository.getNews(category)
-                _allArticles.value = articles
-                publishArticles(articles)
+                val newArticles = repository.getNews(currentCategory, currentPage)
+                if (newArticles.isEmpty()) {
+                    isLastPage = true
+                } else {
+                    _allArticles.addAll(newArticles)
+                    publishArticles(_allArticles)
+                    currentPage++
+                }
             } catch (e: Exception) {
                 _error.value = e.message ?: "Failed to load news"
             } finally {
                 _isLoading.value = false
+                _isLoadMore.value = false
             }
         }
     }
 
+    fun loadMore() {
+        if (_isLoading.value == true || _isLoadMore.value == true || isLastPage) return
+        loadNews(currentCategory, reset = false)
+    }
+
     fun filterByCategory(category: String) {
-        viewModelScope.launch {
-            _isLoading.value = true
-            try {
-                val articles = if (category == "Semua") {
-                    _allArticles.value ?: repository.getNews("Semua").also {
-                        _allArticles.value = it
-                    }
-                } else {
-                    repository.getNews(category)
-                }
-                publishArticles(articles)
-            } catch (e: Exception) {
-                _error.value = e.message
-            } finally {
-                _isLoading.value = false
-            }
-        }
+        loadNews(category, reset = true)
     }
 
     private fun publishArticles(articles: List<NewsArticle>) {
